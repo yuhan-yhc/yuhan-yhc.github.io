@@ -5,8 +5,13 @@
   var DATA = {
     profile: 'data/profile.yml',
     publications: 'data/publications.yml',
-    experience: 'data/experience.yml'
+    experience: 'data/experience.yml',
+    interests: 'data/interests.yml',
+    awards: 'data/awards.yml',
+    patents: 'data/patents.yml'
   };
+
+  var PAGE = document.body.getAttribute('data-page') || 'home';
 
   /* ---------- helpers ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -84,6 +89,7 @@
 
   /* ---------- profile ---------- */
   var myNames = [];
+  var profileName = '';
 
   function renderProfile(p) {
     $all('[data-bind]').forEach(function (el) {
@@ -91,6 +97,19 @@
       if (v) el.textContent = v;
     });
 
+    myNames = asArray(p.author_names).concat(p.name ? [p.name] : []).map(normName);
+    profileName = p.name || '';
+
+    var f = p.footer || {}, year = new Date().getFullYear();
+    var span = f.since && Number(f.since) < year ? f.since + '–' + year : String(year);
+    $('#copyright').innerHTML = '&copy; ' + esc(span) + ' ' + esc(p.name || '');
+    if (f.note) { var n = $('#footer-note'); n.innerHTML = inline(f.note); n.hidden = false; }
+
+    if (PAGE === 'home') renderAbout(p);
+  }
+
+  // Parts of the profile that only exist on the home page.
+  function renderAbout(p) {
     if (p.name) document.title = p.name + (p.title ? ' · ' + p.title : '');
     var desc = $('meta[name="description"]');
     if (desc && p.name) desc.setAttribute('content', p.name + (p.title ? ', ' + p.title : '') + (p.affiliation && p.affiliation.name ? ' at ' + p.affiliation.name : ''));
@@ -125,13 +144,6 @@
 
     $('#bio').innerHTML = paragraphs(p.bio);
     $('#interests').innerHTML = asArray(p.interests).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-
-    myNames = asArray(p.author_names).concat(p.name ? [p.name] : []).map(normName);
-
-    var f = p.footer || {}, year = new Date().getFullYear();
-    var span = f.since && Number(f.since) < year ? f.since + '–' + year : String(year);
-    $('#copyright').innerHTML = '&copy; ' + esc(span) + ' ' + esc(p.name || '');
-    if (f.note) { var n = $('#footer-note'); n.innerHTML = inline(f.note); n.hidden = false; }
   }
 
   function normName(s) { return String(s).replace(/[*†‡]+$/, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
@@ -155,6 +167,7 @@
         (authors ? '<p class="pub-authors">' + authors + '</p>' : '') +
         '<div class="pub-meta">' +
           (pub.venue ? '<span class="pub-venue">' + inline(pub.venue) + '</span>' : '') +
+          (pub.year && String(pub.venue || '').indexOf(String(pub.year)) < 0 ? '<span class="pub-year-inline">' + esc(pub.year) + '</span>' : '') +
           (pub.note ? '<span class="pub-note">' + esc(pub.note) + '</span>' : '') +
         '</div>' +
         (links.length ? '<div class="pub-links">' + links.map(function (k) {
@@ -170,25 +183,16 @@
     var box = $('#pub-list');
     if (!pubs.length) { box.innerHTML = '<p class="empty-state">No publications yet.</p>'; return; }
 
-    var groups = {}, order = [];
-    pubs.forEach(function (p) {
-      var y = p.year != null && p.year !== '' ? String(p.year) : 'Other';
-      if (!groups[y]) { groups[y] = []; order.push(y); }
-      groups[y].push(p);
-    });
-    order.sort(function (a, b) {
-      if (a === 'Other') return 1;
-      if (b === 'Other') return -1;
-      return Number(b) - Number(a) || (b > a ? 1 : -1);
-    });
+    // One flat list, newest first (file order kept within the same year).
+    var sorted = pubs.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) {
+      return (Number(b.p.year) || 0) - (Number(a.p.year) || 0) || a.i - b.i;
+    }).map(function (x) { return x.p; });
 
-    box.innerHTML = order.map(function (y) {
-      return '<h3 class="pub-year">' + esc(y) + '</h3><ol class="pub-items">' + groups[y].map(pubHtml).join('') + '</ol>';
-    }).join('');
+    box.innerHTML = '<h3 class="exp-sub pubs-head">Papers</h3><ol class="pub-items">' + sorted.map(pubHtml).join('') + '</ol>';
 
     var hasEqual = pubs.some(function (p) { return asArray(p.authors).some(function (a) { return /\*$/.test(String(a)); }); });
     $('#pub-legend').hidden = !hasEqual;
-    observeReveal($all('.pub, .pub-year', box));
+    observeReveal($all('.pub', box));
   }
 
   function setupPubFilter(list) {
@@ -241,6 +245,85 @@
     });
   }
 
+  /* ---------- patents ---------- */
+  function renderPatents(list) {
+    var items = asArray(list);
+    if (!items.length) return;
+    $('#patent-list').innerHTML = items.map(function (pt) {
+      var inventors = asArray(pt.inventors).map(authorHtml).join(', ');
+      var links = pt.links && typeof pt.links === 'object' ? Object.keys(pt.links).filter(function (k) { return pt.links[k]; }) : [];
+      var meta = [pt.number, pt.status ? pt.status + (pt.year ? ' ' + pt.year : '') : pt.year].filter(Boolean);
+      return '<li class="pub patent">' +
+        '<div class="pub-body">' +
+          '<h4 class="pub-title">' + inline(pt.title || '') + '</h4>' +
+          (pt.title_zh ? '<p class="patent-zh">' + esc(pt.title_zh) + '</p>' : '') +
+          (inventors ? '<p class="pub-authors">' + inventors + '</p>' : '') +
+          (meta.length ? '<div class="pub-meta"><span class="pub-venue">' + esc(meta.join(' · ')) + '</span></div>' : '') +
+          (links.length ? '<div class="pub-links">' + links.map(function (k) {
+            return '<a ' + linkAttrs(pt.links[k]) + '>' + esc(k) + '</a>';
+          }).join('') + '</div>' : '') +
+        '</div></li>';
+    }).join('');
+    $('#patents').hidden = false;
+    observeReveal($all('.patent', $('#patent-list')));
+  }
+
+  /* ---------- awards ---------- */
+  function renderAwards(list) {
+    var items = asArray(list);
+    if (!items.length) { $('#awards').hidden = true; return; }
+    $('#award-list').innerHTML = items.map(function (a) {
+      var title = inline(a.title || '');
+      if (a.url) title = '<a ' + linkAttrs(a.url) + '>' + title + '</a>';
+      return '<li class="award">' +
+        '<span class="award-year">' + esc(a.year == null ? '' : a.year) + '</span>' +
+        '<div class="award-body">' +
+          '<p class="award-title">' + title + '</p>' +
+          (a.event ? '<p class="award-event">' + inline(a.event) + '</p>' : '') +
+          (a.note ? '<p class="award-note">' + inline(a.note) + '</p>' : '') +
+        '</div></li>';
+    }).join('');
+    observeReveal($all('.award', $('#award-list')));
+  }
+
+  /* ---------- interests page ---------- */
+  function cardHtml(c) {
+    var links = c.links && typeof c.links === 'object' ? Object.keys(c.links).filter(function (k) { return c.links[k]; }) : [];
+    var media = c.image
+      ? '<img class="card-photo" src="' + esc(safeUrl(c.image)) + '" alt="' + esc(c.image_alt || '') + '" loading="lazy" decoding="async">'
+      : '<div class="card-photo card-photo-empty" aria-hidden="true"></div>';
+    return '<li class="card">' + media +
+      '<div class="card-body">' +
+        (c.year ? '<span class="card-year">' + esc(c.year) + '</span>' : '') +
+        '<h4 class="card-title">' + inline(c.title || '') + '</h4>' +
+        (c.note ? '<p class="card-note">' + inline(c.note) + '</p>' : '') +
+        (links.length ? '<div class="pub-links card-links">' + links.map(function (k) {
+          return '<a ' + linkAttrs(c.links[k]) + '>' + esc(k) + '</a>';
+        }).join('') + '</div>' : '') +
+      '</div></li>';
+  }
+
+  function groupHtml(g) {
+    var cards = asArray(g.cards);
+    return '<section class="interest-group">' +
+      '<h3 class="interest-title">' + inline(g.title || '') + '</h3>' +
+      (g.description ? '<p class="interest-desc">' + inline(g.description) + '</p>' : '') +
+      (cards.length ? '<ul class="card-grid">' + cards.map(cardHtml).join('') + '</ul>' : '') +
+      '</section>';
+  }
+
+  function renderInterests(d) {
+    var title = d.title || 'Beyond Research';
+    $all('[data-field="title"]').forEach(function (el) { el.textContent = title; });
+    document.title = title + (profileName ? ' · ' + profileName : '');
+    $('#interests-intro').innerHTML = paragraphs(d.intro);
+    var groups = asArray(d.groups);
+    var box = $('#interest-list');
+    if (!groups.length) { box.innerHTML = '<p class="empty-state">Nothing here yet.</p>'; return; }
+    box.innerHTML = groups.map(groupHtml).join('');
+    observeReveal($all('.card', box));
+  }
+
   /* ---------- theme ---------- */
   function setupTheme() {
     var btn = $('.theme-toggle'), root = document.documentElement;
@@ -271,7 +354,8 @@
     onScroll();
 
     if (!('IntersectionObserver' in window)) return;
-    var links = $all('.nav-links a');
+    var links = $all('.nav-links a').filter(function (a) { return a.getAttribute('href').charAt(0) === '#'; });
+    if (!links.length) return;
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -320,10 +404,13 @@
     // Profile first (publications need author_names for highlighting).
     loadYaml(DATA.profile).then(function (p) {
       renderProfile(p);
-      observeReveal([$('.about')]);
+      if (PAGE === 'home') observeReveal([$('.about')]);
     }).catch(showError).then(function () {
+      if (PAGE === 'interests') return loadYaml(DATA.interests).then(renderInterests).catch(showError);
       return Promise.all([
         loadYaml(DATA.publications).then(function (pubs) { allPubs = asArray(pubs); setupPubFilter(allPubs); }).catch(showError),
+        loadYaml(DATA.patents).then(renderPatents).catch(showError),
+        loadYaml(DATA.awards).then(renderAwards).catch(showError),
         loadYaml(DATA.experience).then(renderExperience).catch(showError)
       ]);
     }).then(function () {

@@ -1,7 +1,5 @@
 # ============================================================
 #  經歷 Experience(學歷 Education + 工作 Work)
-#  ⚠️ 以下皆為「範例佔位內容」(PLACEHOLDER) — 請換成你的真實經歷。
-#  ⚠️ All entries below are PLACEHOLDERS — replace with your own.
 #
 #  請依「由新到舊」排列 / List entries newest first.
 #
@@ -17,35 +15,41 @@
 # ============================================================
 
 education:
-  - title: "[PLACEHOLDER] Ph.D. in Computer Science"
-    org: "Your University"
-    url: "https://example.edu"
-    location: "City, Country"
-    start: "2024"
+  - title: "Ph.D. in Computer Science and Information Engineering"
+    org: "National Taiwan University"
+    url: "https://www.csie.ntu.edu.tw/"
+    location: "Taipei, Taiwan"
+    start: "2025"
     end: "Present"
     details:
-      - "Advisor: [Prof. Advisor Name](https://example.edu)"
+      - "Advisor: [Prof. Shou-De Lin](https://mslab.csie.ntu.edu.tw/)"
 
-  - title: "[PLACEHOLDER] B.S. in Computer Science"
-    org: "Your Undergraduate University"
-    location: "City, Country"
-    start: "2020"
-    end: "2024"
+  - title: "M.S. in Engineering Science"
+    org: "National Cheng Kung University"
+    url: "https://www.ncku.edu.tw/"
+    location: "Tainan, Taiwan"
+    start: "2024"
+    end: "2025"
     details:
-      - "GPA / honors / thesis title (optional)"
+      - "Advisor: Prof. Teh-Lu Liao"
+      # 中文題名 / Chinese title: 基於混沌動態加密與超參數最佳化之前瞻醫療影像安全傳輸暨心律不整診斷輔助系統
+      - "Thesis: [A Prospective Medical Image Secure Transmission and Arrhythmia Diagnosis-Aided System Based on Chaotic Dynamic Encryption and Hyperparameter Optimization](https://hdl.handle.net/11296/h7y7vs)"
 
-work:
-  - title: "[PLACEHOLDER] Research Intern"
-    org: "Example Company"
-    url: "https://example.com"
-    location: "City, Country"
-    start: "Jun 2025"
-    end: "Sep 2025"
-    details:
-      - "One line describing what you worked on."
-      - "Another line describing an outcome."
+  - title: "B.S. in Computer Science and Information Engineering"
+    org: "National Chin-Yi University of Technology"
+    url: "https://www.ncut.edu.tw/"
+    location: "Taichung, Taiwan"
+    start: "2019"
+    end: "2023"
 
-  - title: "[PLACEHOLDER] Undergraduate Research Assistant"
-    org: "Example Lab, Your Undergraduate University"
-    start: "2022"
-    end: "2024"
+# 工作經歷:目前留空,所以網頁上不會顯示 Work 欄。要加時照下面範本填,並刪掉 "[]"。
+# Work: empty for now, so the Work column is hidden. To add one, replace "[]" with entries like:
+#  - title: "Research Intern"
+#    org: "Example Company"
+#    url: "https://example.com"
+#    location: "City, Country"
+#    start: "Jun 2025"
+#    end: "Sep 2025"
+#    details:
+#      - "One line describing what you worked on."
+work: []

@@ -1,0 +1,29 @@
+# ============================================================
+#  專利 Patents(顯示在首頁 Publications 區塊下方)
+#
+#  請依「由新到舊」排列 / List entries newest first.
+#  清單留空 ([]) 時,Patents 小標題會自動隱藏 / An empty list hides it.
+#
+#  欄位 Fields:
+#    title     (必填 required) 專利英文名稱
+#    title_zh  (選填 optional) 專利中文名稱
+#    inventors (選填 optional) 發明人清單;與 profile.yml 的 author_names 相同者會被標示
+#    number    (必填 required) 國別與證書號,例如 "Taiwan Patent No. I934620"
+#    status    (選填 optional) "Granted" 或 "Pending"
+#    year      (選填 optional) 公告年份
+#    links     (選填 optional) 任意名稱: 網址,例如 patent: "https://..."
+# ============================================================
+
+- title: "Calculation System for Optimizing Hyperparameters Based on Evolutionary Planning Algorithms"
+  title_zh: "基於進化規劃演算法優化超參數的演算系統"
+  number: "Taiwan Patent No. I934620"
+  status: "Granted"
+  year: 2026
+
+# 英文名稱為暫譯(專利公報上沒有英文名稱),可自行修改。
+# English title is an unofficial translation; edit if needed.
+- title: "Automatic two-factor authentication password extraction and secure transmission authentication method and system"
+  title_zh: "自動化雙因子驗證密碼擷取及安全傳輸驗證方法及其系統"
+  number: "Taiwan Patent No. I808042"
+  status: "Granted"
+  year: 2023

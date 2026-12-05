@@ -33,8 +33,10 @@
       <a class="nav-brand" href="#top" data-bind="name">Home</a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#publications">Publications</a></li>
+        <li><a href="#publications"><span class="nav-full">Publications</span><span class="nav-short">Papers</span></a></li>
+        <li><a href="#awards">Awards</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="interests.html"><span class="nav-full">Beyond Research</span><span class="nav-short">Life</span></a></li>
       </ul>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
@@ -68,6 +70,15 @@
       </div>
       <p class="pub-legend" id="pub-legend" hidden><span>*</span> equal contribution</p>
       <div id="pub-list" class="pub-list" aria-live="polite"></div>
+      <div class="patents" id="patents" hidden>
+        <h3 class="exp-sub patents-head">Patents</h3>
+        <ol class="pub-items" id="patent-list"></ol>
+      </div>
+    </section>
+
+    <section id="awards" class="section" aria-labelledby="awards-heading">
+      <div class="section-head"><h2 id="awards-heading">Honors &amp; Awards</h2></div>
+      <ul class="award-list" id="award-list"></ul>
     </section>
 
     <section id="experience" class="section" aria-labelledby="exp-heading">

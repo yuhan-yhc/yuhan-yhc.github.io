@@ -1,0 +1,48 @@
+# ============================================================
+#  Beyond Research (interests page: interests.html)
+# ============================================================
+# 這一頁展示學術以外的興趣。每個興趣是一組,組內是一張張小卡(桌機一排三張)。
+# Each interest is a group of small cards (three per row on desktop).
+#
+# 支援的行內語法 / Inline syntax: **粗體**、*斜體*、[連結文字](https://...)
+
+# Page heading and a short intro shown above everything (intro is optional)
+title: "Beyond Research"
+intro: |
+  Beyond research, I love writing and performing music.
+
+groups:
+  - title: "Music"
+    # 選填:這一組的一句說明 / Optional one-line description of this group
+    description: ""
+
+    # 每張卡:照片 + 標題 + 年份 + 選填短說明 + 選填連結
+    # Each card: photo + title + year + optional note + optional links
+    # 照片放 assets/img/interests/,建議橫式 4:3、壓縮到 200 KB 以下
+    # Photos go in assets/img/interests/ (landscape 4:3, < 200 KB)
+    # 原始大檔放 assets/img/interests/originals/,不會被上傳 / originals/ is git-ignored
+    cards:
+      - image: "assets/img/interests/2021-lakeside-fest.jpg"
+        image_alt: "The band posing on stage in front of the crowd at Lakeside Fest"
+        title: "Lakeside Fest 湖畔音樂季"
+        year: "2021"
+        # 選填 / optional:
+        # note: "Short note, e.g. venue or city"
+        # links:
+        #   YouTube: "https://..."
+
+      - image: "assets/img/interests/2020-taiwan-music-festival.jpg"
+        image_alt: "The band performing on stage at Taiwan Music Festival"
+        title: "Taiwan Music Festival 台灣祭"
+        year: "2020"
+
+  # 新增其他興趣時,複製下面範本並移除開頭的 # / To add another interest,
+  # copy this template and remove the leading "#":
+  #
+  # - title: "Photography"
+  #   description: "Street and travel photography."
+  #   cards:
+  #     - image: "assets/img/interests/photo1.jpg"
+  #       image_alt: "A street at night"
+  #       title: "Tokyo at night"
+  #       year: "2024"

@@ -256,8 +256,8 @@ h2 {
 }
 .about-title a { color: inherit; border-bottom: 1px solid var(--border); }
 .about-title a:hover { color: var(--accent); text-decoration: none; border-color: var(--accent); }
-.about-sep::before { content: "·"; margin: 0 .5em; color: var(--text-faint); }
-.about-sep.empty { display: none; }
+.about-title > span { display: block; }
+.about-sep { display: none; }
 
 .about-location {
   margin: 4px 0 0;
@@ -433,12 +433,45 @@ h2 {
   text-decoration: none;
 }
 
+/* ---------- Papers / Patents (inside Publications) ---------- */
+.pubs-head { margin-bottom: 10px; }
+.pub-year-inline { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.patents { margin-top: 30px; }
+.patents-head { margin-bottom: 10px; }
+.patent-zh { margin: 2px 0 0; color: var(--text-muted); font-size: .92rem; }
+
+/* ---------- Honors & Awards ---------- */
+.award-list { list-style: none; margin: 0; padding: 0; }
+.award {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.award:first-child { padding-top: 0; }
+.award:last-child { border-bottom: 0; }
+.award-year {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+.award-title { margin: 0; font-weight: 600; }
+.award-title a { color: inherit; }
+.award-title a:hover { color: var(--accent); }
+.award-event { margin: 2px 0 0; color: var(--text-muted); font-size: .93rem; }
+.award-note { margin: 2px 0 0; color: var(--text-faint); font-size: .88rem; }
+
 /* ---------- Experience (timeline) ---------- */
 .exp-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
 }
+/* Only one column (e.g. no work entries yet): use the full width */
+.exp-grid:has(> .exp-col[hidden]) { grid-template-columns: 1fr; }
 .exp-sub {
   font-size: .78rem;
   font-weight: 600;
@@ -533,6 +566,76 @@ h2 {
 
 .empty-state { color: var(--text-faint); font-style: italic; margin: 0; }
 
+/* ---------- Nav: long/short labels ---------- */
+.nav-short { display: none; }
+
+/* ---------- Beyond Research (interests.html) ---------- */
+.interests-page { padding-bottom: 32px; }
+.interests-intro { color: var(--text-muted); max-width: 640px; margin-bottom: 8px; }
+.interests-intro:empty { display: none; }
+.interests-intro p { margin: 0 0 10px; }
+
+.interest-group { margin-top: 30px; }
+.interest-group:first-child { margin-top: 8px; }
+.interest-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.interest-desc { margin: 4px 0 0; color: var(--text-muted); }
+
+.card-grid {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.card-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--accent-soft);
+}
+.card-photo-empty {
+  background:
+    linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent) 18%, var(--bg-elev)));
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 12px 14px 14px;
+}
+.card-year {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.card-title { margin: 2px 0 0; font-size: .98rem; font-weight: 600; line-height: 1.4; }
+.card-note { margin: 4px 0 0; color: var(--text-muted); font-size: .88rem; line-height: 1.5; }
+.card-links { margin-top: auto; padding-top: 10px; }
+
 /* ---------- Motion ---------- */
 .reveal { opacity: 0; transform: translateY(12px); }
 .reveal.in {
@@ -550,6 +653,7 @@ h2 {
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
   .exp-grid { grid-template-columns: 1fr; gap: 32px; }
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
@@ -557,8 +661,17 @@ h2 {
   .container { padding: 0 16px; }
   .nav { gap: 8px; }
   .nav-brand { display: none; }
-  .nav-links { margin-right: auto; }
+  .nav-links {
+    margin-right: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .award { grid-template-columns: 48px 1fr; gap: 12px; }
   .nav-links a { padding: 6px 10px; font-size: .88rem; }
+  .nav-full { display: none; }
+  .nav-short { display: inline; }
 
   .about {
     grid-template-columns: 1fr;
@@ -576,6 +689,8 @@ h2 {
   .pub { margin: 0 -12px 4px; padding: 14px 12px; }
   .pub.has-image { grid-template-columns: 1fr; gap: 12px; }
   .pub-thumb { width: 100%; max-width: 360px; }
+
+  .card-grid { grid-template-columns: 1fr; }
 
   .to-top { margin-left: 0; }
 }

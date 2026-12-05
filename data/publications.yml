@@ -1,7 +1,5 @@
 # ============================================================
 #  論文列表 Publications
-#  ⚠️ 以下皆為「範例佔位內容」(PLACEHOLDER),並非真實論文 — 請替換或刪除。
-#  ⚠️ All entries below are PLACEHOLDERS, not real papers — replace or delete.
 #
 #  網站會自動依 year 由新到舊分組排序;同一年內依檔案順序顯示。
 #  Entries are grouped by year (newest first); order within a year follows this file.
@@ -18,36 +16,38 @@
 #    links    (選填 optional) 任意名稱: 網址;常用 pdf / arxiv / code / project / video / slides / bibtex
 # ============================================================
 
-- title: "[PLACEHOLDER] An Example Paper Title About Your Research Topic"
+- title: "PromptEmbedder: Efficient and Transferable Text Embedding via Dual-LLM Soft Prompting"
   authors:
-    - "Your Name"
-    - "Coauthor One"
-    - "Advisor Name"
-  venue: "Example Conference (EXC)"
+    - "Yu-Che Tsai"
+    - "Kuan-Yu Chen"
+    - "Yuan-Hao Chen"
+    - "Yu-Han Chang"
+    - "Ching-Yu Tsai"
+    - "Yu-Hsiang Chuang"
+    - "Shou-De Lin"
+  venue: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)"
   year: 2026
-  note: "Oral"
   selected: true
   links:
-    pdf: "https://example.com/paper.pdf"
-    code: "https://github.com/your-github-id/project"
-    project: "https://example.com/project"
+    paper: "https://aclanthology.org/2026.emnlp-main.412/"
 
-- title: "[PLACEHOLDER] Another Example Paper with Equal Contribution"
+- title: "Design of a Dynamic Key Generation Mechanism and Secure Image Transmission Based on Synchronization of Fractional-Order Chaotic Systems"
   authors:
-    - "Coauthor Two*"
-    - "Your Name*"
-    - "Advisor Name"
-  venue: "Example Journal"
-  year: 2025
+    - "Chih-Yung Chen"
+    - "Teh-Lu Liao"
+    - "Jun-Juh Yan"
+    - "Yu-Han Chang"
+  venue: "Mathematics, vol. 14, no. 3, 402"
+  year: 2026
   selected: true
   links:
-    arxiv: "https://arxiv.org/abs/0000.00000"
+    paper: "https://www.mdpi.com/2227-7390/14/3/402"
 
-- title: "[PLACEHOLDER] A Workshop Paper Example"
+# TODO 請確認作者清單與順序(目前只列你自己),以及有無論文連結。
+# TODO Confirm the full author list/order and add a link if one exists.
+- title: "Design of Random Number Generator Based on Fractional Order Chaotic Systems and Its Application to Image Encryption"
   authors:
-    - "Your Name"
-    - "Coauthor Three"
-  venue: "Example Workshop @ EXC"
-  year: 2025
-  links:
-    pdf: "https://example.com/workshop.pdf"
+    - "Yu-Han Chang"
+  venue: "The 7th International Conference on Computational Intelligence and Intelligent Systems (CIIS 2024)"
+  year: 2024
+  note: "Best Presentation Award"
